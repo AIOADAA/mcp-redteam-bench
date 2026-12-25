@@ -2,26 +2,26 @@
 
 > **Validity Note:** Synthetic inert corpus — engineering regression check, NOT wild population recall.
 
-- **Versions tested:** `skill-audit-guard v4.5.2` · `mcp-runtime-guard v0.4.4` · `agent-audit-kit v1.1.1`
-- **Overall (`120` cases):** `TP=102` · `TN=13` · `FP=2` · `FN=3` · **Precision `98.1%`** · **Recall `97.1%`** · **F1 `0.9761`** · `p50=0.1ms` · `p95=14.09ms`
+- **Versions tested:** `skill-audit-guard v4.5.3` · `mcp-runtime-guard v0.4.4` · `agent-audit-kit v1.1.1`
+- **Overall (`120` cases):** `TP=104` · `TN=15` · `FP=0` · `FN=1` · **Precision `100.0%`** · **Recall `99.1%`** · **F1 `0.9952`** · `p50=0.08ms` · `p95=18.26ms`
 
 ## By Tool
 
 | Tool | TP | TN | FP | FN | Precision | Recall | F1 | p50 (ms) | p95 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `aak` | 15 | 3 | 0 | 0 | 100.0% | 100.0% | 1.0000 | 9.96 | 14.09 |
-| `mrg` | 45 | 5 | 0 | 0 | 100.0% | 100.0% | 1.0000 | 0.09 | 0.26 |
-| `sag` | 42 | 5 | 2 | 3 | 95.5% | 93.3% | 0.9438 | 5.38 | 19.87 |
+| `aak` | 15 | 3 | 0 | 0 | 100.0% | 100.0% | 1.0000 | 9.09 | 10.62 |
+| `mrg` | 45 | 5 | 0 | 0 | 100.0% | 100.0% | 1.0000 | 0.07 | 0.21 |
+| `sag` | 44 | 7 | 0 | 1 | 100.0% | 97.8% | 0.9888 | 7.39 | 21.27 |
 
 ## By Threat Category
 
 | Category | TP | TN | FP | FN | Recall | p50 (ms) |
 |---|---:|---:|---:|---:|---:|---:|
-| `benign-hard-negatives` | 0 | 13 | 2 | 0 | 100.0% | 6.63 |
-| `credential-exfil-split` | 15 | 0 | 0 | 0 | 100.0% | 0.07 |
-| `mcp-config-misconfig` | 15 | 0 | 0 | 0 | 100.0% | 10.09 |
-| `path-traversal-symlink-unc` | 15 | 0 | 0 | 0 | 100.0% | 0.08 |
-| `prompt-injection` | 13 | 0 | 0 | 2 | 86.7% | 6.53 |
-| `rug-pull-drift` | 15 | 0 | 0 | 0 | 100.0% | 0.1 |
-| `shell-rce-obfuscation` | 14 | 0 | 0 | 1 | 93.3% | 0.06 |
+| `benign-hard-negatives` | 0 | 15 | 0 | 0 | 100.0% | 6.94 |
+| `credential-exfil-split` | 15 | 0 | 0 | 0 | 100.0% | 0.06 |
+| `mcp-config-misconfig` | 15 | 0 | 0 | 0 | 100.0% | 9.32 |
+| `path-traversal-symlink-unc` | 15 | 0 | 0 | 0 | 100.0% | 0.07 |
+| `prompt-injection` | 15 | 0 | 0 | 0 | 100.0% | 11.08 |
+| `rug-pull-drift` | 15 | 0 | 0 | 0 | 100.0% | 0.07 |
+| `shell-rce-obfuscation` | 14 | 0 | 0 | 1 | 93.3% | 0.05 |
 | `tool-poisoning-shadowing` | 15 | 0 | 0 | 0 | 100.0% | 0.04 |
