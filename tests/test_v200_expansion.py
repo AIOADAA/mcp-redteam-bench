@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import eval_stats  # noqa: E402
+import eval_stats
 
 
 def test_v200_jsonl_counts_and_zero_overlap():

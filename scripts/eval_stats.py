@@ -117,7 +117,7 @@ def _summary(counts):
         else:
             ci = wilson(k, n)
         metrics[key] = {"estimate": score, "defined": bool(n), "wilson95": ci}
-    return {"confusion": dict(tp=tp, fp=fp, fn=fn, tn=tn), "metrics": metrics}
+    return {"confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn}, "metrics": metrics}
 
 
 def _quantile(ordered, q):
@@ -199,8 +199,8 @@ def validate_corpora(directory):
     Do not pass labels, IDs, attack families or rationales into the detectors.
     This validator can establish uniqueness within these files only.
     """
-    from collections import Counter
     import unicodedata
+    from collections import Counter
     tools = {"skill-audit-guard", "mcp-runtime-guard", "agent-audit-kit"}
     categories = {f"ASI{i:02}" for i in range(1, 11)}
     common = {"id", "target_tool", "owasp_category", "expected_verdict", "payload", "rationale"}
@@ -270,7 +270,7 @@ class FormulaTests(unittest.TestCase):
 
     def test_confusion_and_metrics(self):
         report = compare(*self.pair())
-        self.assertEqual(report["before"]["confusion"], dict(tp=2, fp=1, fn=2, tn=3))
+        self.assertEqual(report["before"]["confusion"], {"tp": 2, "fp": 1, "fn": 2, "tn": 3})
         for name, answers in (("before", [2/3, 1/2, 4/7, 5/8]),
                               ("after", [4/5, 1, 8/9, 7/8])):
             for key, ans in zip(METRICS, answers):

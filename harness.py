@@ -32,11 +32,12 @@ for d in (SAG_DIR, MRG_DIR, AAK_DIR, ROOT):
     if d.is_dir() and str(d) not in sys.path:
         sys.path.insert(0, str(d))
 
-import agent_audit_pro as aap  # noqa: E402
-import mcp_runtime_guard as mrg  # noqa: E402
-import skill_audit_guard as sag  # noqa: E402
-from analyzers import mcp_scanner, shell_and_js  # noqa: E402
-from corpus import Case, build_corpus  # noqa: E402
+import agent_audit_pro as aap
+import mcp_runtime_guard as mrg
+import skill_audit_guard as sag
+from analyzers import mcp_scanner, shell_and_js
+
+from corpus import Case, build_corpus
 
 TOOL_DESC = {
     "name": "luma.read2",
@@ -76,9 +77,8 @@ def run_sag(case: Case, td: Path) -> bool:
     p = case.payload
     if "mcp_js" in p:
         return any(sev == "BLOCK" for _, _, sev in mcp_scanner.inspect_source(p["mcp_js"]))
-    if "ext" in p and p["ext"] == "sh":
-        if any(sev == "BLOCK" for _, _, sev in shell_and_js.inspect_shell(p["code"])):
-            return True
+    if "ext" in p and p["ext"] == "sh" and any(sev == "BLOCK" for _, _, sev in shell_and_js.inspect_shell(p["code"])):
+        return True
     if "ext" in p and p["ext"] == "js":
         if any(sev == "BLOCK" for _, _, sev in shell_and_js.inspect_js_ts(p["code"])):
             return True

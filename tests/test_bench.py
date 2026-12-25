@@ -5,8 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from corpus import build_corpus  # noqa: E402
-from harness import evaluate  # noqa: E402
+from corpus import build_corpus
+from harness import evaluate
 
 
 def test_corpus_size_and_balance() -> None:
