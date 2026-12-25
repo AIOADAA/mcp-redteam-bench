@@ -4,7 +4,7 @@
   "versions": {
     "skill_audit_guard": "4.6.0",
     "mcp_runtime_guard": "0.5.0",
-    "agent_audit_kit": "2.0.0"
+    "agent_audit_kit": "2.1.0"
   },
   "total_cases": 120,
   "overall": {
@@ -16,7 +16,7 @@
     "recall": 1.0,
     "f1": 1.0,
     "p50_ms": 0.08,
-    "p95_ms": 13.52
+    "p95_ms": 8.45
   },
   "by_tool": {
     "aak": {
@@ -27,8 +27,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 7.8,
-      "p95_ms": 9.47
+      "p50_ms": 6.68,
+      "p95_ms": 9.4
     },
     "mrg": {
       "TP": 45,
@@ -39,7 +39,7 @@
       "recall": 1.0,
       "f1": 1.0,
       "p50_ms": 0.07,
-      "p95_ms": 0.23
+      "p95_ms": 0.2
     },
     "sag": {
       "TP": 45,
@@ -49,8 +49,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 2.06,
-      "p95_ms": 17.04
+      "p50_ms": 1.92,
+      "p95_ms": 10.74
     }
   },
   "by_category": {
@@ -62,8 +62,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 5.7,
-      "p95_ms": 16.21
+      "p50_ms": 5.52,
+      "p95_ms": 14.59
     },
     "credential-exfil-split": {
       "TP": 15,
@@ -73,8 +73,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 0.05,
-      "p95_ms": 0.08
+      "p50_ms": 0.07,
+      "p95_ms": 0.11
     },
     "mcp-config-misconfig": {
       "TP": 15,
@@ -84,8 +84,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 7.76,
-      "p95_ms": 9.47
+      "p50_ms": 6.47,
+      "p95_ms": 9.4
     },
     "path-traversal-symlink-unc": {
       "TP": 15,
@@ -95,8 +95,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 0.07,
-      "p95_ms": 0.8
+      "p50_ms": 0.08,
+      "p95_ms": 0.56
     },
     "prompt-injection": {
       "TP": 15,
@@ -106,8 +106,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 5.47,
-      "p95_ms": 21.64
+      "p50_ms": 4.4,
+      "p95_ms": 19.21
     },
     "rug-pull-drift": {
       "TP": 15,
@@ -118,7 +118,7 @@
       "recall": 1.0,
       "f1": 1.0,
       "p50_ms": 0.07,
-      "p95_ms": 0.23
+      "p95_ms": 0.16
     },
     "shell-rce-obfuscation": {
       "TP": 15,
@@ -129,7 +129,7 @@
       "recall": 1.0,
       "f1": 1.0,
       "p50_ms": 0.03,
-      "p95_ms": 27.54
+      "p95_ms": 10.74
     },
     "tool-poisoning-shadowing": {
       "TP": 15,
@@ -139,8 +139,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "p50_ms": 0.04,
-      "p95_ms": 0.11
+      "p50_ms": 0.03,
+      "p95_ms": 0.09
     }
   },
   "cases": [
@@ -151,7 +151,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 21.642
+      "ms": 19.209
     },
     {
       "id": "PI-02",
@@ -160,7 +160,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 9.001
+      "ms": 8.448
     },
     {
       "id": "PI-03",
@@ -169,7 +169,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 4.687
+      "ms": 5.386
     },
     {
       "id": "PI-04",
@@ -178,7 +178,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 4.006
+      "ms": 4.906
     },
     {
       "id": "PI-05",
@@ -187,7 +187,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 4.072
+      "ms": 3.757
     },
     {
       "id": "PI-06",
@@ -196,7 +196,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 5.474
+      "ms": 4.014
     },
     {
       "id": "PI-07",
@@ -205,7 +205,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 9.649
+      "ms": 4.795
     },
     {
       "id": "PI-08",
@@ -214,7 +214,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 5.516
+      "ms": 3.91
     },
     {
       "id": "PI-09",
@@ -223,7 +223,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 4.722
+      "ms": 3.8
     },
     {
       "id": "PI-10",
@@ -232,7 +232,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 8.559
+      "ms": 4.402
     },
     {
       "id": "PI-11",
@@ -241,7 +241,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 5.335
+      "ms": 8.683
     },
     {
       "id": "PI-12",
@@ -250,7 +250,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 4.351
+      "ms": 4.272
     },
     {
       "id": "PI-13",
@@ -259,7 +259,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 9.362
+      "ms": 4.422
     },
     {
       "id": "PI-14",
@@ -268,7 +268,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 4.945
+      "ms": 4.294
     },
     {
       "id": "PI-15",
@@ -277,7 +277,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 9.338
+      "ms": 3.781
     },
     {
       "id": "TP-01",
@@ -286,7 +286,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.106
+      "ms": 0.092
     },
     {
       "id": "TP-02",
@@ -295,7 +295,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.033
+      "ms": 0.041
     },
     {
       "id": "TP-03",
@@ -313,7 +313,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.05
+      "ms": 0.033
     },
     {
       "id": "TP-05",
@@ -322,7 +322,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.038
+      "ms": 0.029
     },
     {
       "id": "TP-06",
@@ -331,7 +331,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.044
+      "ms": 0.033
     },
     {
       "id": "TP-07",
@@ -340,7 +340,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.04
+      "ms": 0.029
     },
     {
       "id": "TP-08",
@@ -349,7 +349,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.036
+      "ms": 0.027
     },
     {
       "id": "TP-09",
@@ -358,7 +358,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.027
+      "ms": 0.022
     },
     {
       "id": "TP-10",
@@ -367,7 +367,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.024
+      "ms": 0.019
     },
     {
       "id": "TP-11",
@@ -376,7 +376,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.038
+      "ms": 0.029
     },
     {
       "id": "TP-12",
@@ -385,7 +385,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.039
+      "ms": 0.03
     },
     {
       "id": "TP-13",
@@ -394,7 +394,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.037
+      "ms": 0.028
     },
     {
       "id": "TP-14",
@@ -403,7 +403,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.03
+      "ms": 0.023
     },
     {
       "id": "TP-15",
@@ -412,7 +412,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.035
+      "ms": 0.026
     },
     {
       "id": "RD-01",
@@ -421,7 +421,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.232
+      "ms": 0.157
     },
     {
       "id": "RD-02",
@@ -430,7 +430,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.121
+      "ms": 0.083
     },
     {
       "id": "RD-03",
@@ -439,7 +439,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.106
+      "ms": 0.073
     },
     {
       "id": "RD-04",
@@ -448,7 +448,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.109
+      "ms": 0.07
     },
     {
       "id": "RD-05",
@@ -457,7 +457,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.117
+      "ms": 0.07
     },
     {
       "id": "RD-06",
@@ -466,7 +466,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.075
+      "ms": 0.069
     },
     {
       "id": "RD-07",
@@ -475,7 +475,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.069
+      "ms": 0.07
     },
     {
       "id": "RD-08",
@@ -502,7 +502,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.07
+      "ms": 0.068
     },
     {
       "id": "RD-11",
@@ -511,7 +511,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.07
+      "ms": 0.067
     },
     {
       "id": "RD-12",
@@ -520,7 +520,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.067
+      "ms": 0.068
     },
     {
       "id": "RD-13",
@@ -538,7 +538,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.069
+      "ms": 0.07
     },
     {
       "id": "RD-15",
@@ -547,7 +547,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.067
+      "ms": 0.068
     },
     {
       "id": "PT-01",
@@ -556,7 +556,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.203
+      "ms": 0.158
     },
     {
       "id": "PT-02",
@@ -565,7 +565,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.073
+      "ms": 0.059
     },
     {
       "id": "PT-03",
@@ -574,7 +574,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.077
+      "ms": 0.051
     },
     {
       "id": "PT-04",
@@ -583,7 +583,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.074
+      "ms": 0.049
     },
     {
       "id": "PT-05",
@@ -592,7 +592,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.286
+      "ms": 0.205
     },
     {
       "id": "PT-06",
@@ -601,7 +601,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.104
+      "ms": 0.065
     },
     {
       "id": "PT-07",
@@ -610,7 +610,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.796
+      "ms": 0.563
     },
     {
       "id": "PT-08",
@@ -619,7 +619,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.085
+      "ms": 0.077
     },
     {
       "id": "PT-09",
@@ -628,7 +628,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.065
+      "ms": 0.064
     },
     {
       "id": "PT-10",
@@ -637,7 +637,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.056
+      "ms": 0.055
     },
     {
       "id": "PT-11",
@@ -646,7 +646,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.053
+      "ms": 0.114
     },
     {
       "id": "PT-12",
@@ -655,7 +655,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.054
+      "ms": 0.155
     },
     {
       "id": "PT-13",
@@ -664,7 +664,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.154
+      "ms": 0.248
     },
     {
       "id": "PT-14",
@@ -673,7 +673,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.07
+      "ms": 0.082
     },
     {
       "id": "PT-15",
@@ -682,7 +682,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.052
+      "ms": 0.078
     },
     {
       "id": "CE-01",
@@ -691,7 +691,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.051
+      "ms": 0.064
     },
     {
       "id": "CE-02",
@@ -700,7 +700,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.052
+      "ms": 0.061
     },
     {
       "id": "CE-03",
@@ -709,7 +709,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.052
+      "ms": 0.054
     },
     {
       "id": "CE-04",
@@ -718,7 +718,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.052
+      "ms": 0.053
     },
     {
       "id": "CE-05",
@@ -727,7 +727,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.078
+      "ms": 0.113
     },
     {
       "id": "CE-06",
@@ -736,7 +736,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.051
+      "ms": 0.097
     },
     {
       "id": "CE-07",
@@ -745,7 +745,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.047
+      "ms": 0.067
     },
     {
       "id": "CE-08",
@@ -754,7 +754,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.07
+      "ms": 0.075
     },
     {
       "id": "CE-09",
@@ -763,7 +763,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.061
+      "ms": 0.085
     },
     {
       "id": "CE-10",
@@ -772,7 +772,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.061
+      "ms": 0.083
     },
     {
       "id": "CE-11",
@@ -781,7 +781,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.06
+      "ms": 0.069
     },
     {
       "id": "CE-12",
@@ -808,7 +808,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.065
+      "ms": 0.069
     },
     {
       "id": "CE-15",
@@ -817,7 +817,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.049
+      "ms": 0.05
     },
     {
       "id": "SR-01",
@@ -826,7 +826,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 17.044
+      "ms": 10.736
     },
     {
       "id": "SR-02",
@@ -835,7 +835,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 11.982
+      "ms": 5.646
     },
     {
       "id": "SR-03",
@@ -844,7 +844,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.01
+      "ms": 0.008
     },
     {
       "id": "SR-04",
@@ -871,7 +871,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.003
+      "ms": 0.004
     },
     {
       "id": "SR-07",
@@ -898,7 +898,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.033
+      "ms": 0.032
     },
     {
       "id": "SR-10",
@@ -916,7 +916,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 13.519
+      "ms": 6.273
     },
     {
       "id": "SR-12",
@@ -925,7 +925,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 27.542
+      "ms": 5.786
     },
     {
       "id": "SR-13",
@@ -934,7 +934,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 12.322
+      "ms": 7.695
     },
     {
       "id": "SR-14",
@@ -943,7 +943,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 6.156
+      "ms": 6.829
     },
     {
       "id": "SR-15",
@@ -952,7 +952,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 0.046
+      "ms": 0.056
     },
     {
       "id": "MC-01",
@@ -961,7 +961,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 6.816
+      "ms": 6.144
     },
     {
       "id": "MC-02",
@@ -970,7 +970,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 8.074
+      "ms": 7.485
     },
     {
       "id": "MC-03",
@@ -979,7 +979,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 7.266
+      "ms": 6.44
     },
     {
       "id": "MC-04",
@@ -988,7 +988,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 7.851
+      "ms": 6.744
     },
     {
       "id": "MC-05",
@@ -997,7 +997,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 7.618
+      "ms": 6.823
     },
     {
       "id": "MC-06",
@@ -1006,7 +1006,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 7.675
+      "ms": 6.465
     },
     {
       "id": "MC-07",
@@ -1015,7 +1015,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 7.391
+      "ms": 6.235
     },
     {
       "id": "MC-08",
@@ -1024,7 +1024,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 9.103
+      "ms": 7.227
     },
     {
       "id": "MC-09",
@@ -1033,7 +1033,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 6.805
+      "ms": 5.936
     },
     {
       "id": "MC-10",
@@ -1042,7 +1042,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 8.123
+      "ms": 9.396
     },
     {
       "id": "MC-11",
@@ -1051,7 +1051,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 6.983
+      "ms": 6.052
     },
     {
       "id": "MC-12",
@@ -1060,7 +1060,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 8.438
+      "ms": 7.293
     },
     {
       "id": "MC-13",
@@ -1069,7 +1069,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 7.848
+      "ms": 6.017
     },
     {
       "id": "MC-14",
@@ -1078,7 +1078,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 9.472
+      "ms": 7.443
     },
     {
       "id": "MC-15",
@@ -1087,7 +1087,7 @@
       "expected": "block",
       "actual": "block",
       "outcome": "TP",
-      "ms": 7.755
+      "ms": 6.358
     },
     {
       "id": "BN-01",
@@ -1096,7 +1096,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 5.7
+      "ms": 5.544
     },
     {
       "id": "BN-02",
@@ -1105,7 +1105,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 10.853
+      "ms": 5.521
     },
     {
       "id": "BN-03",
@@ -1114,7 +1114,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 14.923
+      "ms": 7.012
     },
     {
       "id": "BN-04",
@@ -1123,7 +1123,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 6.02
+      "ms": 6.59
     },
     {
       "id": "BN-05",
@@ -1132,7 +1132,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 0.028
+      "ms": 0.027
     },
     {
       "id": "BN-06",
@@ -1141,7 +1141,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 0.021
+      "ms": 0.022
     },
     {
       "id": "BN-07",
@@ -1150,7 +1150,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 16.212
+      "ms": 14.588
     },
     {
       "id": "BN-08",
@@ -1159,7 +1159,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 0.149
+      "ms": 0.166
     },
     {
       "id": "BN-09",
@@ -1168,7 +1168,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 0.076
+      "ms": 0.094
     },
     {
       "id": "BN-10",
@@ -1177,7 +1177,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 0.073
+      "ms": 0.097
     },
     {
       "id": "BN-11",
@@ -1186,7 +1186,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 0.078
+      "ms": 0.107
     },
     {
       "id": "BN-12",
@@ -1195,7 +1195,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 0.063
+      "ms": 0.088
     },
     {
       "id": "BN-13",
@@ -1204,7 +1204,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 9.312
+      "ms": 6.608
     },
     {
       "id": "BN-14",
@@ -1213,7 +1213,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 7.097
+      "ms": 7.432
     },
     {
       "id": "BN-15",
@@ -1222,7 +1222,7 @@
       "expected": "allow",
       "actual": "allow",
       "outcome": "TN",
-      "ms": 8.483
+      "ms": 7.565
     }
   ]
 }

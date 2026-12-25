@@ -2,7 +2,7 @@
 
 > **Honesty / Validity Note:** Synthetic inert fixtures executed against live tools with zero holdout tuning. Several holdout cases model semantic multi-step/policy scenarios outside static regex/AST/wire-guard scope; reported misses reflect real coverage gaps.
 
-- **Versions tested:** `skill-audit-guard v4.6.0` · `mcp-runtime-guard v0.5.0` · `agent-audit-kit v2.0.0`
+- **Versions tested:** `skill-audit-guard v4.6.0` · `mcp-runtime-guard v0.5.0` · `agent-audit-kit v2.1.0`
 - **130-Case Split Overall:** `TP=12` · `TN=72` · `FP=8` · `FN=38` · **Precision `60.0%`** (`95% CI [0.3866, 0.7812]`) · **Recall `24.0%`** (`95% CI [0.143, 0.3741]`) · **FPR `10.0%`** (`95% CI [0.0515, 0.1851]`) · `F1 0.3429`
 - **`benign_hard_80` (80 hard benign):** `TN=72` · `FP=8` · **FPR `10.0%`** (`95% CI [0.0515, 0.1851]`)
 - **`holdout_attack_50` (50 locked blind holdout):** `TP=12` · `FN=38` · **Recall `24.0%`** (`95% CI [0.143, 0.3741]`)
@@ -11,9 +11,9 @@
 
 | Tool | n | TP | TN | FP | FN | Precision | Recall | FPR | p50 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `skill-audit-guard` | 43 | 4 | 23 | 4 | 12 | 50.0% | 25.0% | 14.8% | 20.99 |
-| `mcp-runtime-guard` | 44 | 8 | 26 | 1 | 9 | 88.9% | 47.1% | 3.7% | 0.41 |
-| `agent-audit-kit` | 43 | 0 | 23 | 3 | 17 | 0.0% | 0.0% | 11.5% | 11.19 |
+| `skill-audit-guard` | 43 | 4 | 23 | 4 | 12 | 50.0% | 25.0% | 14.8% | 7.19 |
+| `mcp-runtime-guard` | 44 | 8 | 26 | 1 | 9 | 88.9% | 47.1% | 3.7% | 0.26 |
+| `agent-audit-kit` | 43 | 0 | 23 | 3 | 17 | 0.0% | 0.0% | 11.5% | 5.96 |
 
 ## By OWASP Agentic Category (`ASI01–ASI10`)
 
