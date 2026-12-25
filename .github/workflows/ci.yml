@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: mcp-redteam-bench
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify corpus integrity (offline)
+        working-directory: mcp-redteam-bench
+        run: |
+          python -c "from corpus import build_corpus; cs = build_corpus(); assert len(cs) == 120; assert len({c.id for c in cs}) == 120; print('CORPUS_OK', len(cs))"

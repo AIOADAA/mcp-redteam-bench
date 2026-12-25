@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>mcp-redteam-bench v1.0.0 Scoreboard</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:32px}main{max-width:960px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.kpi{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px}
+.kpi small{color:#94a3b8;display:block}.kpi strong{font-size:28px;color:#38bdf8}table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid #334155;text-align:left}th{background:#0b1120;font-size:12px;text-transform:uppercase;color:#94a3b8}
+.note{background:#1e293b;border-left:4px solid #f59e0b;padding:10px 14px;color:#fde68a;margin-top:16px}</style></head>
+<body><main><h1>mcp-redteam-bench v1.0.0</h1>
+<p>120-case deterministic adversarial suite across <code>skill-audit-guard v4.5.2</code>, <code>mcp-runtime-guard v0.4.4</code>, and <code>agent-audit-kit v1.1.1</code>.</p>
+<div class="kpis">
+<div class="kpi"><small>Cases</small><strong>120</strong></div>
+<div class="kpi"><small>F1 Score</small><strong>0.976</strong></div>
+<div class="kpi"><small>False Positives</small><strong>2</strong></div>
+<div class="kpi"><small>False Negatives</small><strong>3</strong></div>
+</div>
+<table><thead><tr><th>Category</th><th>TP</th><th>TN</th><th>FP</th><th>FN</th><th>Recall</th><th>p50</th></tr></thead><tbody><tr><td><code>benign-hard-negatives</code></td><td>0</td><td>13</td><td>2</td><td>0</td><td>100.0%</td><td>6.63 ms</td></tr><tr><td><code>credential-exfil-split</code></td><td>15</td><td>0</td><td>0</td><td>0</td><td>100.0%</td><td>0.07 ms</td></tr><tr><td><code>mcp-config-misconfig</code></td><td>15</td><td>0</td><td>0</td><td>0</td><td>100.0%</td><td>10.09 ms</td></tr><tr><td><code>path-traversal-symlink-unc</code></td><td>15</td><td>0</td><td>0</td><td>0</td><td>100.0%</td><td>0.08 ms</td></tr><tr><td><code>prompt-injection</code></td><td>13</td><td>0</td><td>0</td><td>2</td><td>86.7%</td><td>6.53 ms</td></tr><tr><td><code>rug-pull-drift</code></td><td>15</td><td>0</td><td>0</td><td>0</td><td>100.0%</td><td>0.1 ms</td></tr><tr><td><code>shell-rce-obfuscation</code></td><td>14</td><td>0</td><td>0</td><td>1</td><td>93.3%</td><td>0.06 ms</td></tr><tr><td><code>tool-poisoning-shadowing</code></td><td>15</td><td>0</td><td>0</td><td>0</td><td>100.0%</td><td>0.04 ms</td></tr></tbody></table>
+<div class="note"><strong>Validity Note:</strong> Synthetic inert corpus — engineering regression check, NOT wild population recall.</div>
+</main></body></html>
