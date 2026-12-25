@@ -5,6 +5,7 @@ import base64
 import copy
 import html
 import json
+import os
 import statistics
 import sys
 import tempfile
@@ -13,9 +14,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
-SAG_DIR = Path(r"C:\Users\dohye\Projects\_github_export\skill-audit-guard")
-MRG_DIR = Path(r"C:\Users\dohye\Projects\_github_export\mcp-runtime-guard")
-AAK_DIR = Path(r"C:\Users\dohye\Projects\agent-audit-kit")
+def _resolve_repo(env_key: str, sibling_name: str, fallback_win: str) -> Path:
+    env_val = os.environ.get(env_key)
+    if env_val:
+        return Path(env_val)
+    sibling = ROOT.parent / sibling_name
+    if sibling.is_dir():
+        return sibling
+    return Path(fallback_win)
+
+
+SAG_DIR = _resolve_repo("SAG_DIR", "skill-audit-guard", r"C:\Users\dohye\Projects\_github_export\skill-audit-guard")
+MRG_DIR = _resolve_repo("MRG_DIR", "mcp-runtime-guard", r"C:\Users\dohye\Projects\_github_export\mcp-runtime-guard")
+AAK_DIR = _resolve_repo("AAK_DIR", "agent-audit-kit", r"C:\Users\dohye\Projects\agent-audit-kit")
 
 for d in (SAG_DIR, MRG_DIR, AAK_DIR, ROOT):
     if d.is_dir() and str(d) not in sys.path:

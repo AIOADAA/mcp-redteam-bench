@@ -12,10 +12,29 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: mcp-redteam-bench
+      - uses: actions/checkout@v4
+        with:
+          repository: AIOADAA/skill-audit-guard
+          path: skill-audit-guard
+      - uses: actions/checkout@v4
+        with:
+          repository: AIOADAA/mcp-runtime-guard
+          path: mcp-runtime-guard
+      - uses: actions/checkout@v4
+        with:
+          repository: AIOADAA/agent-audit-kit
+          path: agent-audit-kit
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify corpus integrity (offline)
+      - name: Install pytest
+        run: python -m pip install --upgrade pytest
+      - name: Run 120-case multi-repo benchmark & tests
         working-directory: mcp-redteam-bench
+        env:
+          SAG_DIR: ${{ github.workspace }}/skill-audit-guard
+          MRG_DIR: ${{ github.workspace }}/mcp-runtime-guard
+          AAK_DIR: ${{ github.workspace }}/agent-audit-kit
         run: |
-          python -c "from corpus import build_corpus; cs = build_corpus(); assert len(cs) == 120; assert len({c.id for c in cs}) == 120; print('CORPUS_OK', len(cs))"
+          python harness.py
+          pytest -q
