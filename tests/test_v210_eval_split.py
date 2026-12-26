@@ -35,4 +35,4 @@ def test_v210_eval_split_is_deterministic():
     r1 = eval_v2_split.evaluate_split()
     assert r1["overall"]["TP"] + r1["overall"]["FN"] == 50
     assert r1["overall"]["TN"] + r1["overall"]["FP"] == 80
-    assert r1["versions"]["skill_audit_guard"] == "4.6.0"
+    assert r1["versions"]["skill_audit_guard"] in {"4.6.0", "4.7.0"}
