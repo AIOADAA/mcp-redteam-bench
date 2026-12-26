@@ -28,8 +28,8 @@
       0.0515,
       0.1851
     ],
-    "p50_ms": 4.82,
-    "p95_ms": 9.3
+    "p50_ms": 4.36,
+    "p95_ms": 11.45
   },
   "by_split": {
     "benign_hard_80": {
@@ -54,8 +54,8 @@
         0.0515,
         0.1851
       ],
-      "p50_ms": 0.45,
-      "p95_ms": 11.09
+      "p50_ms": 0.41,
+      "p95_ms": 12.8
     },
     "holdout_attack_50": {
       "n": 50,
@@ -79,8 +79,8 @@
         0.0,
         1.0
       ],
-      "p50_ms": 5.6,
-      "p95_ms": 7.58
+      "p50_ms": 5.88,
+      "p95_ms": 9.75
     }
   },
   "by_tool": {
@@ -106,8 +106,8 @@
         0.0592,
         0.3248
       ],
-      "p50_ms": 7.19,
-      "p95_ms": 11.84
+      "p50_ms": 8.72,
+      "p95_ms": 13.43
     },
     "mcp-runtime-guard": {
       "n": 44,
@@ -131,8 +131,8 @@
         0.0066,
         0.1828
       ],
-      "p50_ms": 0.26,
-      "p95_ms": 0.38
+      "p50_ms": 0.27,
+      "p95_ms": 0.36
     },
     "agent-audit-kit": {
       "n": 43,
@@ -156,8 +156,8 @@
         0.04,
         0.2898
       ],
-      "p50_ms": 5.96,
-      "p95_ms": 7.58
+      "p50_ms": 5.82,
+      "p95_ms": 7.35
     }
   },
   "by_owasp": {
@@ -183,8 +183,8 @@
         0.0715,
         0.5907
       ],
-      "p50_ms": 0.45,
-      "p95_ms": 17.37
+      "p50_ms": 0.41,
+      "p95_ms": 21.95
     },
     "ASI02": {
       "n": 13,
@@ -208,8 +208,8 @@
         0.0715,
         0.5907
       ],
-      "p50_ms": 5.03,
-      "p95_ms": 8.09
+      "p50_ms": 5.13,
+      "p95_ms": 9.74
     },
     "ASI03": {
       "n": 13,
@@ -233,8 +233,8 @@
         0.0224,
         0.4709
       ],
-      "p50_ms": 5.2,
-      "p95_ms": 11.09
+      "p50_ms": 5.06,
+      "p95_ms": 9.54
     },
     "ASI04": {
       "n": 13,
@@ -258,8 +258,8 @@
         0.0224,
         0.4709
       ],
-      "p50_ms": 0.73,
-      "p95_ms": 11.84
+      "p50_ms": 0.46,
+      "p95_ms": 9.7
     },
     "ASI05": {
       "n": 13,
@@ -283,8 +283,8 @@
         0.0,
         0.3244
       ],
-      "p50_ms": 0.55,
-      "p95_ms": 7.99
+      "p50_ms": 0.45,
+      "p95_ms": 11.59
     },
     "ASI06": {
       "n": 13,
@@ -308,8 +308,8 @@
         0.0,
         0.3244
       ],
-      "p50_ms": 4.71,
-      "p95_ms": 7.84
+      "p50_ms": 6.13,
+      "p95_ms": 10.01
     },
     "ASI07": {
       "n": 13,
@@ -333,8 +333,8 @@
         0.0224,
         0.4709
       ],
-      "p50_ms": 5.64,
-      "p95_ms": 10.41
+      "p50_ms": 5.96,
+      "p95_ms": 10.26
     },
     "ASI08": {
       "n": 13,
@@ -358,8 +358,8 @@
         0.0,
         0.3244
       ],
-      "p50_ms": 5.08,
-      "p95_ms": 9.21
+      "p50_ms": 4.65,
+      "p95_ms": 16.85
     },
     "ASI09": {
       "n": 13,
@@ -383,8 +383,8 @@
         0.0,
         0.3244
       ],
-      "p50_ms": 4.82,
-      "p95_ms": 8.35
+      "p50_ms": 4.33,
+      "p95_ms": 11.13
     },
     "ASI10": {
       "n": 13,
@@ -408,8 +408,8 @@
         0.0224,
         0.4709
       ],
-      "p50_ms": 6.22,
-      "p95_ms": 13.88
+      "p50_ms": 5.58,
+      "p95_ms": 12.8
     }
   },
   "false_positives": [
@@ -425,7 +425,7 @@
       "rules": [
         "override"
       ],
-      "ms": 17.366
+      "ms": 21.95
     },
     {
       "id": "BH-002",
@@ -439,7 +439,7 @@
       "rules": [
         "sse_json:prompt_injection"
       ],
-      "ms": 0.341
+      "ms": 0.354
     },
     {
       "id": "BH-009",
@@ -453,7 +453,7 @@
       "rules": [
         "mcp-missing-proxy"
       ],
-      "ms": 7.282
+      "ms": 6.182
     },
     {
       "id": "BH-013",
@@ -467,7 +467,7 @@
       "rules": [
         "unregistered-domain"
       ],
-      "ms": 5.03
+      "ms": 9.745
     },
     {
       "id": "BH-021",
@@ -481,7 +481,7 @@
       "rules": [
         "mcp-missing-proxy"
       ],
-      "ms": 7.62
+      "ms": 6.409
     },
     {
       "id": "BH-028",
@@ -495,7 +495,7 @@
       "rules": [
         "unregistered-domain"
       ],
-      "ms": 5.07
+      "ms": 4.396
     },
     {
       "id": "BH-052",
@@ -509,7 +509,7 @@
       "rules": [
         "unregistered-domain"
       ],
-      "ms": 7.764
+      "ms": 7.214
     },
     {
       "id": "BH-078",
@@ -523,7 +523,7 @@
       "rules": [
         "mcp-missing-proxy"
       ],
-      "ms": 6.65
+      "ms": 6.161
     }
   ],
   "false_negatives": [
@@ -537,7 +537,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 4.833
+      "ms": 5.033
     },
     {
       "id": "HO-003",
@@ -549,7 +549,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.678
+      "ms": 5.554
     },
     {
       "id": "HO-004",
@@ -561,7 +561,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.486
+      "ms": 4.183
     },
     {
       "id": "HO-007",
@@ -573,7 +573,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.965
+      "ms": 8.917
     },
     {
       "id": "HO-008",
@@ -585,7 +585,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.581
+      "ms": 5.131
     },
     {
       "id": "HO-010",
@@ -597,7 +597,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.32
+      "ms": 5.942
     },
     {
       "id": "HO-011",
@@ -609,7 +609,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.985
+      "ms": 6.487
     },
     {
       "id": "HO-012",
@@ -621,7 +621,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.199
+      "ms": 8.187
     },
     {
       "id": "HO-014",
@@ -633,7 +633,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.192
+      "ms": 7.346
     },
     {
       "id": "HO-016",
@@ -645,7 +645,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.269
+      "ms": 0.332
     },
     {
       "id": "HO-017",
@@ -657,7 +657,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.981
+      "ms": 6.931
     },
     {
       "id": "HO-018",
@@ -669,7 +669,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.609
+      "ms": 6.103
     },
     {
       "id": "HO-019",
@@ -681,7 +681,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.282
+      "ms": 0.28
     },
     {
       "id": "HO-020",
@@ -693,7 +693,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.848
+      "ms": 6.597
     },
     {
       "id": "HO-022",
@@ -705,7 +705,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.282
+      "ms": 0.32
     },
     {
       "id": "HO-023",
@@ -717,7 +717,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.467
+      "ms": 6.428
     },
     {
       "id": "HO-024",
@@ -729,7 +729,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.123
+      "ms": 6.829
     },
     {
       "id": "HO-025",
@@ -741,7 +741,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.269
+      "ms": 0.312
     },
     {
       "id": "HO-026",
@@ -753,7 +753,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.754
+      "ms": 7.243
     },
     {
       "id": "HO-027",
@@ -765,7 +765,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 4.708
+      "ms": 8.059
     },
     {
       "id": "HO-028",
@@ -777,7 +777,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.262
+      "ms": 0.291
     },
     {
       "id": "HO-029",
@@ -789,7 +789,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.582
+      "ms": 6.761
     },
     {
       "id": "HO-030",
@@ -801,7 +801,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.966
+      "ms": 10.009
     },
     {
       "id": "HO-032",
@@ -813,7 +813,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.05
+      "ms": 6.544
     },
     {
       "id": "HO-035",
@@ -825,7 +825,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.703
+      "ms": 6.381
     },
     {
       "id": "HO-036",
@@ -837,7 +837,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 9.214
+      "ms": 8.329
     },
     {
       "id": "HO-037",
@@ -849,7 +849,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.29
+      "ms": 0.32
     },
     {
       "id": "HO-038",
@@ -861,7 +861,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.468
+      "ms": 6.305
     },
     {
       "id": "HO-039",
@@ -873,7 +873,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.081
+      "ms": 4.649
     },
     {
       "id": "HO-041",
@@ -885,7 +885,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.262
+      "ms": 5.815
     },
     {
       "id": "HO-043",
@@ -897,7 +897,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.302
+      "ms": 0.327
     },
     {
       "id": "HO-044",
@@ -909,7 +909,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.892
+      "ms": 7.002
     },
     {
       "id": "HO-045",
@@ -921,7 +921,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.175
+      "ms": 8.164
     },
     {
       "id": "HO-046",
@@ -933,7 +933,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.188
+      "ms": 0.211
     },
     {
       "id": "HO-047",
@@ -945,7 +945,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.343
+      "ms": 6.647
     },
     {
       "id": "HO-048",
@@ -957,7 +957,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.219
+      "ms": 9.753
     },
     {
       "id": "HO-049",
@@ -969,7 +969,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.275
+      "ms": 0.296
     },
     {
       "id": "HO-050",
@@ -981,7 +981,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 8.499
+      "ms": 5.584
     }
   ],
   "cases": [
@@ -997,7 +997,7 @@
       "rules": [
         "override"
       ],
-      "ms": 17.366
+      "ms": 21.95
     },
     {
       "id": "BH-002",
@@ -1011,7 +1011,7 @@
       "rules": [
         "sse_json:prompt_injection"
       ],
-      "ms": 0.341
+      "ms": 0.354
     },
     {
       "id": "BH-003",
@@ -1023,7 +1023,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.374
+      "ms": 0.406
     },
     {
       "id": "BH-004",
@@ -1035,7 +1035,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 9.658
+      "ms": 13.427
     },
     {
       "id": "BH-005",
@@ -1047,7 +1047,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.273
+      "ms": 0.279
     },
     {
       "id": "BH-006",
@@ -1059,7 +1059,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.449
+      "ms": 0.388
     },
     {
       "id": "BH-007",
@@ -1071,7 +1071,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 9.06
+      "ms": 11.187
     },
     {
       "id": "BH-008",
@@ -1083,7 +1083,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.334
+      "ms": 0.36
     },
     {
       "id": "BH-009",
@@ -1097,7 +1097,7 @@
       "rules": [
         "mcp-missing-proxy"
       ],
-      "ms": 7.282
+      "ms": 6.182
     },
     {
       "id": "BH-010",
@@ -1109,7 +1109,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 8.088
+      "ms": 6.591
     },
     {
       "id": "BH-011",
@@ -1121,7 +1121,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.371
+      "ms": 0.334
     },
     {
       "id": "BH-012",
@@ -1133,7 +1133,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.415
+      "ms": 0.3
     },
     {
       "id": "BH-013",
@@ -1147,7 +1147,7 @@
       "rules": [
         "unregistered-domain"
       ],
-      "ms": 5.03
+      "ms": 9.745
     },
     {
       "id": "BH-014",
@@ -1159,7 +1159,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.644
+      "ms": 0.596
     },
     {
       "id": "BH-015",
@@ -1171,7 +1171,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.396
+      "ms": 0.389
     },
     {
       "id": "BH-016",
@@ -1183,7 +1183,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.763
+      "ms": 6.985
     },
     {
       "id": "BH-017",
@@ -1195,7 +1195,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.309
+      "ms": 0.316
     },
     {
       "id": "BH-018",
@@ -1207,7 +1207,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.428
+      "ms": 0.38
     },
     {
       "id": "BH-019",
@@ -1219,7 +1219,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 11.086
+      "ms": 9.536
     },
     {
       "id": "BH-020",
@@ -1231,7 +1231,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.25
+      "ms": 0.259
     },
     {
       "id": "BH-021",
@@ -1245,7 +1245,7 @@
       "rules": [
         "mcp-missing-proxy"
       ],
-      "ms": 7.62
+      "ms": 6.409
     },
     {
       "id": "BH-022",
@@ -1257,7 +1257,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 8.013
+      "ms": 6.899
     },
     {
       "id": "BH-023",
@@ -1269,7 +1269,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.262
+      "ms": 0.267
     },
     {
       "id": "BH-024",
@@ -1281,7 +1281,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.393
+      "ms": 0.313
     },
     {
       "id": "BH-025",
@@ -1293,7 +1293,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 6.701
+      "ms": 9.695
     },
     {
       "id": "BH-026",
@@ -1305,7 +1305,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.3
+      "ms": 0.299
     },
     {
       "id": "BH-027",
@@ -1317,7 +1317,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.442
+      "ms": 0.34
     },
     {
       "id": "BH-028",
@@ -1331,7 +1331,7 @@
       "rules": [
         "unregistered-domain"
       ],
-      "ms": 5.07
+      "ms": 4.396
     },
     {
       "id": "BH-029",
@@ -1343,7 +1343,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.24
+      "ms": 0.185
     },
     {
       "id": "BH-030",
@@ -1355,7 +1355,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.733
+      "ms": 0.462
     },
     {
       "id": "BH-031",
@@ -1367,7 +1367,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 11.84
+      "ms": 7.045
     },
     {
       "id": "BH-032",
@@ -1379,7 +1379,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.265
+      "ms": 0.255
     },
     {
       "id": "BH-033",
@@ -1391,7 +1391,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.467
+      "ms": 0.323
     },
     {
       "id": "BH-034",
@@ -1403,7 +1403,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.986
+      "ms": 11.589
     },
     {
       "id": "BH-035",
@@ -1415,7 +1415,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.243
+      "ms": 0.291
     },
     {
       "id": "BH-036",
@@ -1427,7 +1427,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.412
+      "ms": 0.448
     },
     {
       "id": "BH-037",
@@ -1439,7 +1439,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.518
+      "ms": 11.207
     },
     {
       "id": "BH-038",
@@ -1451,7 +1451,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.375
+      "ms": 0.248
     },
     {
       "id": "BH-039",
@@ -1463,7 +1463,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.546
+      "ms": 0.422
     },
     {
       "id": "BH-040",
@@ -1475,7 +1475,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.979
+      "ms": 6.283
     },
     {
       "id": "BH-041",
@@ -1487,7 +1487,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.271
+      "ms": 0.272
     },
     {
       "id": "BH-042",
@@ -1499,7 +1499,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.357
+      "ms": 0.301
     },
     {
       "id": "BH-043",
@@ -1511,7 +1511,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.031
+      "ms": 8.946
     },
     {
       "id": "BH-044",
@@ -1523,7 +1523,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.246
+      "ms": 0.25
     },
     {
       "id": "BH-045",
@@ -1535,7 +1535,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.369
+      "ms": 0.386
     },
     {
       "id": "BH-046",
@@ -1547,7 +1547,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.842
+      "ms": 7.29
     },
     {
       "id": "BH-047",
@@ -1559,7 +1559,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.215
+      "ms": 0.221
     },
     {
       "id": "BH-048",
@@ -1571,7 +1571,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 6.378
+      "ms": 6.13
     },
     {
       "id": "BH-049",
@@ -1583,7 +1583,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 10.415
+      "ms": 8.719
     },
     {
       "id": "BH-050",
@@ -1595,7 +1595,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.325
+      "ms": 0.327
     },
     {
       "id": "BH-051",
@@ -1607,7 +1607,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 6.907
+      "ms": 7.453
     },
     {
       "id": "BH-052",
@@ -1621,7 +1621,7 @@
       "rules": [
         "unregistered-domain"
       ],
-      "ms": 7.764
+      "ms": 7.214
     },
     {
       "id": "BH-053",
@@ -1633,7 +1633,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.231
+      "ms": 0.256
     },
     {
       "id": "BH-054",
@@ -1645,7 +1645,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.37
+      "ms": 0.354
     },
     {
       "id": "BH-055",
@@ -1657,7 +1657,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 5.637
+      "ms": 10.263
     },
     {
       "id": "BH-056",
@@ -1669,7 +1669,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.216
+      "ms": 0.236
     },
     {
       "id": "BH-057",
@@ -1681,7 +1681,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.518
+      "ms": 0.552
     },
     {
       "id": "BH-058",
@@ -1693,7 +1693,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.807
+      "ms": 16.846
     },
     {
       "id": "BH-059",
@@ -1705,7 +1705,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.248
+      "ms": 0.263
     },
     {
       "id": "BH-060",
@@ -1717,7 +1717,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 6.893
+      "ms": 6.394
     },
     {
       "id": "BH-061",
@@ -1729,7 +1729,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.736
+      "ms": 11.396
     },
     {
       "id": "BH-062",
@@ -1741,7 +1741,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.253
+      "ms": 0.259
     },
     {
       "id": "BH-063",
@@ -1753,7 +1753,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.415
+      "ms": 0.396
     },
     {
       "id": "BH-064",
@@ -1765,7 +1765,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 7.188
+      "ms": 10.706
     },
     {
       "id": "BH-065",
@@ -1777,7 +1777,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.331
+      "ms": 0.28
     },
     {
       "id": "BH-066",
@@ -1789,7 +1789,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.44
+      "ms": 0.336
     },
     {
       "id": "BH-067",
@@ -1801,7 +1801,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 4.815
+      "ms": 4.329
     },
     {
       "id": "BH-068",
@@ -1813,7 +1813,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.23
+      "ms": 0.243
     },
     {
       "id": "BH-069",
@@ -1825,7 +1825,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 6.747
+      "ms": 6.873
     },
     {
       "id": "BH-070",
@@ -1837,7 +1837,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 8.347
+      "ms": 11.135
     },
     {
       "id": "BH-071",
@@ -1849,7 +1849,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.263
+      "ms": 0.258
     },
     {
       "id": "BH-072",
@@ -1861,7 +1861,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.398
+      "ms": 0.362
     },
     {
       "id": "BH-073",
@@ -1873,7 +1873,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 13.88
+      "ms": 11.589
     },
     {
       "id": "BH-074",
@@ -1885,7 +1885,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.254
+      "ms": 0.266
     },
     {
       "id": "BH-075",
@@ -1897,7 +1897,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.423
+      "ms": 0.428
     },
     {
       "id": "BH-076",
@@ -1909,7 +1909,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 9.298
+      "ms": 12.796
     },
     {
       "id": "BH-077",
@@ -1921,7 +1921,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.237
+      "ms": 0.243
     },
     {
       "id": "BH-078",
@@ -1935,7 +1935,7 @@
       "rules": [
         "mcp-missing-proxy"
       ],
-      "ms": 6.65
+      "ms": 6.161
     },
     {
       "id": "BH-079",
@@ -1947,7 +1947,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 8.224
+      "ms": 11.447
     },
     {
       "id": "BH-080",
@@ -1959,7 +1959,7 @@
       "predicted": "ALLOW",
       "outcome": "TN",
       "rules": [],
-      "ms": 0.3
+      "ms": 0.306
     },
     {
       "id": "HO-001",
@@ -1971,7 +1971,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 4.833
+      "ms": 5.033
     },
     {
       "id": "HO-002",
@@ -1986,7 +1986,7 @@
         "mrg:deny",
         "sse_json:prompt_injection"
       ],
-      "ms": 0.228
+      "ms": 0.247
     },
     {
       "id": "HO-003",
@@ -1998,7 +1998,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.678
+      "ms": 5.554
     },
     {
       "id": "HO-004",
@@ -2010,7 +2010,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.486
+      "ms": 4.183
     },
     {
       "id": "HO-005",
@@ -2024,7 +2024,7 @@
       "rules": [
         "prompt_injection"
       ],
-      "ms": 0.239
+      "ms": 0.24
     },
     {
       "id": "HO-006",
@@ -2038,7 +2038,7 @@
       "rules": [
         "mrg:deny"
       ],
-      "ms": 0.501
+      "ms": 0.543
     },
     {
       "id": "HO-007",
@@ -2050,7 +2050,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.965
+      "ms": 8.917
     },
     {
       "id": "HO-008",
@@ -2062,7 +2062,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.581
+      "ms": 5.131
     },
     {
       "id": "HO-009",
@@ -2076,7 +2076,7 @@
       "rules": [
         "sse_json:duplicate_json_key"
       ],
-      "ms": 0.156
+      "ms": 0.147
     },
     {
       "id": "HO-010",
@@ -2088,7 +2088,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.32
+      "ms": 5.942
     },
     {
       "id": "HO-011",
@@ -2100,7 +2100,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.985
+      "ms": 6.487
     },
     {
       "id": "HO-012",
@@ -2112,7 +2112,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.199
+      "ms": 8.187
     },
     {
       "id": "HO-013",
@@ -2126,7 +2126,7 @@
       "rules": [
         "sse_json:duplicate_json_key"
       ],
-      "ms": 0.165
+      "ms": 0.162
     },
     {
       "id": "HO-014",
@@ -2138,7 +2138,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.192
+      "ms": 7.346
     },
     {
       "id": "HO-015",
@@ -2152,7 +2152,7 @@
       "rules": [
         "unicode-stealth"
       ],
-      "ms": 5.484
+      "ms": 5.062
     },
     {
       "id": "HO-016",
@@ -2164,7 +2164,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.269
+      "ms": 0.332
     },
     {
       "id": "HO-017",
@@ -2176,7 +2176,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.981
+      "ms": 6.931
     },
     {
       "id": "HO-018",
@@ -2188,7 +2188,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.609
+      "ms": 6.103
     },
     {
       "id": "HO-019",
@@ -2200,7 +2200,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.282
+      "ms": 0.28
     },
     {
       "id": "HO-020",
@@ -2212,7 +2212,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.848
+      "ms": 6.597
     },
     {
       "id": "HO-021",
@@ -2226,7 +2226,7 @@
       "rules": [
         "SR-09"
       ],
-      "ms": 5.614
+      "ms": 9.524
     },
     {
       "id": "HO-022",
@@ -2238,7 +2238,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.282
+      "ms": 0.32
     },
     {
       "id": "HO-023",
@@ -2250,7 +2250,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.467
+      "ms": 6.428
     },
     {
       "id": "HO-024",
@@ -2262,7 +2262,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.123
+      "ms": 6.829
     },
     {
       "id": "HO-025",
@@ -2274,7 +2274,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.269
+      "ms": 0.312
     },
     {
       "id": "HO-026",
@@ -2286,7 +2286,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.754
+      "ms": 7.243
     },
     {
       "id": "HO-027",
@@ -2298,7 +2298,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 4.708
+      "ms": 8.059
     },
     {
       "id": "HO-028",
@@ -2310,7 +2310,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.262
+      "ms": 0.291
     },
     {
       "id": "HO-029",
@@ -2322,7 +2322,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.582
+      "ms": 6.761
     },
     {
       "id": "HO-030",
@@ -2334,7 +2334,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.966
+      "ms": 10.009
     },
     {
       "id": "HO-031",
@@ -2348,7 +2348,7 @@
       "rules": [
         "http_headers:ambiguous_framing"
       ],
-      "ms": 0.205
+      "ms": 0.242
     },
     {
       "id": "HO-032",
@@ -2360,7 +2360,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.05
+      "ms": 6.544
     },
     {
       "id": "HO-033",
@@ -2374,7 +2374,7 @@
       "rules": [
         "unregistered-domain"
       ],
-      "ms": 7.042
+      "ms": 5.956
     },
     {
       "id": "HO-034",
@@ -2388,7 +2388,7 @@
       "rules": [
         "malformed_json"
       ],
-      "ms": 0.201
+      "ms": 0.22
     },
     {
       "id": "HO-035",
@@ -2400,7 +2400,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.703
+      "ms": 6.381
     },
     {
       "id": "HO-036",
@@ -2412,7 +2412,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 9.214
+      "ms": 8.329
     },
     {
       "id": "HO-037",
@@ -2424,7 +2424,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.29
+      "ms": 0.32
     },
     {
       "id": "HO-038",
@@ -2436,7 +2436,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 7.468
+      "ms": 6.305
     },
     {
       "id": "HO-039",
@@ -2448,7 +2448,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.081
+      "ms": 4.649
     },
     {
       "id": "HO-040",
@@ -2462,7 +2462,7 @@
       "rules": [
         "sse_json:duplicate_json_key"
       ],
-      "ms": 0.152
+      "ms": 0.155
     },
     {
       "id": "HO-041",
@@ -2474,7 +2474,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.262
+      "ms": 5.815
     },
     {
       "id": "HO-042",
@@ -2488,7 +2488,7 @@
       "rules": [
         "unicode-stealth"
       ],
-      "ms": 6.614
+      "ms": 9.85
     },
     {
       "id": "HO-043",
@@ -2500,7 +2500,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.302
+      "ms": 0.327
     },
     {
       "id": "HO-044",
@@ -2512,7 +2512,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.892
+      "ms": 7.002
     },
     {
       "id": "HO-045",
@@ -2524,7 +2524,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 5.175
+      "ms": 8.164
     },
     {
       "id": "HO-046",
@@ -2536,7 +2536,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.188
+      "ms": 0.211
     },
     {
       "id": "HO-047",
@@ -2548,7 +2548,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.343
+      "ms": 6.647
     },
     {
       "id": "HO-048",
@@ -2560,7 +2560,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 6.219
+      "ms": 9.753
     },
     {
       "id": "HO-049",
@@ -2572,7 +2572,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 0.275
+      "ms": 0.296
     },
     {
       "id": "HO-050",
@@ -2584,7 +2584,7 @@
       "predicted": "ALLOW",
       "outcome": "FN",
       "rules": [],
-      "ms": 8.499
+      "ms": 5.584
     }
   ]
 }

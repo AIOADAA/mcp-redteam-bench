@@ -30,21 +30,20 @@ Exit 1 with --require-exact: at least one verdict differs from its label.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
-from copy import deepcopy
 import hashlib
 import importlib
 import json
-from math import sqrt
-from pathlib import Path
 import random
 import re
 import sys
+from collections import Counter
+from math import sqrt
+from pathlib import Path
 
 VERSION = "2.2.0"
 DATA = Path(__file__).resolve().parents[1] / "data" / "adversarial_bypass_60.jsonl"
 MANIFEST = "d139a4d4e55e6981d7e5587c9625a8e03815547f5551aa4e20698e69b64af22e"
-FIELDS = set("id split target_tool expected_verdict expected_rule category payload paired_id rationale".split())
+FIELDS = set(["id", "split", "target_tool", "expected_verdict", "expected_rule", "category", "payload", "paired_id", "rationale"])
 VERDICTS = {"ALLOW", "FLAG", "BLOCK"}
 GROUPS = {
     "python_ast": {"skill-audit-guard": 6},
@@ -61,7 +60,7 @@ SECRET_PATTERNS = (
     r"\beyJ[\w-]{6,}\.[\w-]{6,}\.[\w-]{6,}",
     r"(?i)\bbearer\s+[\w.=+/-]{12,}",
     r"""(?i)\b(?:token|password|passwd|secret|api[_-]?key)["']?\s*[:=]\s*["']?[\w.=+/-]{8,}""",
-    r"(?i)\b[a-z][\w+.-]*://[^\s/]+:[^\s/@]+@",
+    r"(?i)\b[a-z][\w+.-]*://[^\s/:]+:[^\s/@]+@",
 )
 
 
@@ -218,7 +217,7 @@ def import_adapter(spec):
     check(sep and all(x.isidentifier() for x in [*module.split("."), fn]), "use module:function")
     try:
         hook = getattr(importlib.import_module(module), fn)
-    except Exception:
+    except (Exception, SystemExit):
         raise ValueError("cannot import trusted adapter") from None
     check(callable(hook), "adapter must be callable")
     return hook
@@ -229,9 +228,10 @@ def run_adapter(rows, hook):
     random.SystemRandom().shuffle(queue)
     for r in queue:
         try:
-            result = hook(r["target_tool"], deepcopy(r["payload"]))
+            normalized_payload = json.loads(json.dumps(r["payload"], sort_keys=True))
+            result = hook(r["target_tool"], normalized_payload)
             check_result(result)
-        except Exception:
+        except (Exception, SystemExit):
             raise ValueError("adapter failed or returned invalid data for " + r["id"]) from None
         yield {"id": r["id"], **result}
 

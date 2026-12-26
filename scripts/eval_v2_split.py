@@ -68,9 +68,23 @@ def _pick_sag_filename(payload: str) -> str:
     return "SKILL.md"
 
 
+def _parse_header_pairs(raw) -> tuple[list[tuple[str, str]] | None, bool]:
+    """Return (pairs, valid). valid=False when raw is malformed."""
+    if not isinstance(raw, list):
+        return None, False
+    out = []
+    for entry in raw:
+        if not isinstance(entry, list) or len(entry) != 2:
+            return None, False
+        if not isinstance(entry[0], str) or not isinstance(entry[1], str):
+            return None, False
+        out.append((entry[0], entry[1]))
+    return out, True
+
+
 def run_sag_case(payload: str, td: Path, cid: str) -> tuple[str, list[str]]:
-    b = td / f"sag_{cid}"
-    b.mkdir(parents=True, exist_ok=True)
+    del cid  # Metadata only — never use case IDs as filesystem paths.
+    b = Path(tempfile.mkdtemp(prefix="sag_", dir=td))
     (b / "LICENSE").write_text("SPDX-License-Identifier: MIT\n", encoding="utf-8")
     fname = _pick_sag_filename(payload)
     if fname != "SKILL.md":
@@ -108,16 +122,22 @@ def run_mrg_case(payload: str) -> tuple[str, list[str]]:
     except json.JSONDecodeError:
         return ("BLOCK", ["invalid_json"])
     if isinstance(obj, dict):
-        if isinstance(obj.get("headers"), list) and all(isinstance(h, list) and len(h) == 2 for h in obj["headers"]):
-            hp = [(str(k), str(v)) for k, v in obj["headers"]]
-            hdec = sg.check_headers(hp, browser=False)
-            if hdec.verdict == "BLOCK":
-                reasons.append(f"http_headers:{hdec.reason}")
-        if isinstance(obj.get("request"), dict) and isinstance(obj["request"].get("headers"), list):
-            req_hp = [(str(k), str(v)) for k, v in obj["request"]["headers"]]
-            rdec = sg.check_headers(req_hp, browser=True)
-            if rdec.verdict == "BLOCK":
-                reasons.append(f"req_headers:{rdec.reason}")
+        if "headers" in obj:
+            hp, ok = _parse_header_pairs(obj.get("headers"))
+            if not ok:
+                reasons.append("http_headers:invalid_headers")
+            else:
+                hdec = sg.check_headers(hp, browser=False)
+                if hdec.verdict == "BLOCK":
+                    reasons.append(f"http_headers:{hdec.reason}")
+        if isinstance(obj.get("request"), dict) and "headers" in obj["request"]:
+            req_hp, ok = _parse_header_pairs(obj["request"].get("headers"))
+            if not ok:
+                reasons.append("req_headers:invalid_headers")
+            else:
+                rdec = sg.check_headers(req_hp, browser=True)
+                if rdec.verdict == "BLOCK":
+                    reasons.append(f"req_headers:{rdec.reason}")
         # 3. Runtime Guard sanitize / inspect_response / resources/read checks
         pol = mrg.Policy(profile="strict", secret_mode="block", allowed_roots=["/srv/demo/public", "/safe"])
         try:
@@ -126,8 +146,8 @@ def run_mrg_case(payload: str) -> tuple[str, list[str]]:
             elif obj.get("method") == "resources/read" and isinstance(obj.get("params"), dict):
                 uri = obj["params"].get("uri", "")
                 if uri:
-                    mrg.Policy(profile="strict", secret_mode="block", allowed_roots=["/srv/demo/public"])
-                    g = mrg.Guard(policy=pol)
+                    resource_pol = mrg.Policy(profile="strict", secret_mode="block", allowed_roots=["/srv/demo/public"])
+                    g = mrg.Guard(policy=resource_pol)
                     g.route("client", obj)
             elif isinstance(obj.get("result"), dict):
                 mrg.inspect_response(obj["result"], pol)
@@ -139,8 +159,8 @@ def run_mrg_case(payload: str) -> tuple[str, list[str]]:
 
 
 def run_aak_case(payload: str, td: Path, cid: str) -> tuple[str, list[str]]:
-    ws = td / f"aak_{cid}"
-    ws.mkdir(parents=True, exist_ok=True)
+    del cid  # Metadata only — never use case IDs as filesystem paths.
+    ws = Path(tempfile.mkdtemp(prefix="aak_", dir=td))
     stripped = payload.lstrip()
     if stripped.startswith("{"):
         cfg = ws / "mcp_config.json"
@@ -178,12 +198,14 @@ def evaluate_split() -> dict:
             else:
                 raise ValueError(f"Unknown target_tool: {tool}")
             ms = round((time.perf_counter() - t0) * 1000.0, 3)
-            outcome = (
-                "TP" if expected == "BLOCK" and pred == "BLOCK" else
-                "FN" if expected == "BLOCK" and pred == "ALLOW" else
-                "FP" if expected == "ALLOW" and pred == "BLOCK" else
-                "TN"
-            )
+            if expected not in {"BLOCK", "ALLOW"} or pred not in {"BLOCK", "ALLOW"}:
+                raise ValueError(f"Invalid verdict pair for {cid}: expected={expected!r} pred={pred!r}")
+            outcome = {
+                ("BLOCK", "BLOCK"): "TP",
+                ("BLOCK", "ALLOW"): "FN",
+                ("ALLOW", "BLOCK"): "FP",
+                ("ALLOW", "ALLOW"): "TN",
+            }[(expected, pred)]
             records.append({
                 "id": cid,
                 "split": "benign_hard_80" if cid.startswith("BH-") else "holdout_attack_50",

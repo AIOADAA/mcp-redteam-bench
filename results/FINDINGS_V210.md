@@ -11,9 +11,9 @@
 
 | Tool | n | TP | TN | FP | FN | Precision | Recall | FPR | p50 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `skill-audit-guard` | 43 | 4 | 23 | 4 | 12 | 50.0% | 25.0% | 14.8% | 7.19 |
-| `mcp-runtime-guard` | 44 | 8 | 26 | 1 | 9 | 88.9% | 47.1% | 3.7% | 0.26 |
-| `agent-audit-kit` | 43 | 0 | 23 | 3 | 17 | 0.0% | 0.0% | 11.5% | 5.96 |
+| `skill-audit-guard` | 43 | 4 | 23 | 4 | 12 | 50.0% | 25.0% | 14.8% | 8.72 |
+| `mcp-runtime-guard` | 44 | 8 | 26 | 1 | 9 | 88.9% | 47.1% | 3.7% | 0.27 |
+| `agent-audit-kit` | 43 | 0 | 23 | 3 | 17 | 0.0% | 0.0% | 11.5% | 5.82 |
 
 ## By OWASP Agentic Category (`ASI01–ASI10`)
 

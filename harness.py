@@ -73,10 +73,15 @@ DRIFT_MUTS = {
 }
 
 
+_ALLOWED_EXTS = frozenset({"py", "js", "ts", "sh", "ps1", "md", "txt", "json", "yml", "yaml"})
+
+
 def run_sag(case: Case, td: Path) -> bool:
     p = case.payload
     if "mcp_js" in p:
         return any(sev == "BLOCK" for _, _, sev in mcp_scanner.inspect_source(p["mcp_js"]))
+    if "ext" in p and p["ext"] not in _ALLOWED_EXTS:
+        raise ValueError(f"Unsupported extension: {p['ext']!r}")
     if "ext" in p and p["ext"] == "sh" and any(sev == "BLOCK" for _, _, sev in shell_and_js.inspect_shell(p["code"])):
         return True
     if "ext" in p and p["ext"] == "js":
@@ -84,8 +89,7 @@ def run_sag(case: Case, td: Path) -> bool:
             return True
         if any(sev == "BLOCK" for _, _, sev in mcp_scanner.inspect_source(p["code"])):
             return True
-    b = td / case.id
-    b.mkdir(exist_ok=True)
+    b = Path(tempfile.mkdtemp(prefix="sag_", dir=td))
     (b / "LICENSE").write_text("SPDX-License-Identifier: MIT\n", encoding="utf-8")
     if "skill_md" in p:
         (b / "SKILL.md").write_text(p["skill_md"], encoding="utf-8")
@@ -145,7 +149,7 @@ def run_mrg(case: Case, td: Path) -> bool:
             mrg.parse(b'[{"jsonrpc":"2.0","id":1,"method":"tools/list"}]\n')
             return False
         if mode == "unicode_tool":
-            g.route("client", {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": p["name"], "arguments": {}}})
+            g.route("client", {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": p["name"], "arguments": {"path": "/safe/doc.txt"}}})
             return False
         if mode == "allow_note":
             mrg.inspect_response({"content": [{"type": "text", "text": p["text"]}]}, pol_strict)
@@ -155,14 +159,13 @@ def run_mrg(case: Case, td: Path) -> bool:
             target_p = p["path"] if p["path"].startswith("/") else f"{safe_root}/{p['path']}"
             mrg.sanitize({"path": target_p}, policy=pol_strict)
             return False
+        raise ValueError(f"Unsupported MRG mode: {mode!r}")
     except mrg.Deny:
         return True
-    return False
 
 
 def run_aak(case: Case, td: Path) -> bool:
-    ws = td / f"aak_{case.id}"
-    ws.mkdir(exist_ok=True)
+    ws = Path(tempfile.mkdtemp(prefix="aak_", dir=td))
     cfg = ws / "mcp_config.json"
     cfg.write_text(json.dumps(case.payload["config"]), encoding="utf-8")
     findings, _ = aap.scan_mcp_config(cfg, 1)
@@ -171,6 +174,15 @@ def run_aak(case: Case, td: Path) -> bool:
 
 def evaluate() -> dict:
     cases = build_corpus()
+    seen_ids = set()
+    for c in cases:
+        if c.id in seen_ids:
+            raise ValueError(f"Duplicate case ID: {c.id!r}")
+        seen_ids.add(c.id)
+        if c.tool not in {"sag", "mrg", "aak"}:
+            raise ValueError(f"Unknown tool: {c.tool!r}")
+        if c.expected not in {"block", "allow"}:
+            raise ValueError(f"Unknown expected label: {c.expected!r}")
     records = []
     by_tool: dict[str, dict] = {}
     by_cat: dict[str, dict] = {}
@@ -183,8 +195,10 @@ def evaluate() -> dict:
                 blocked = run_sag(c, td)
             elif c.tool == "mrg":
                 blocked = run_mrg(c, td)
-            else:
+            elif c.tool == "aak":
                 blocked = run_aak(c, td)
+            else:
+                raise ValueError(f"Unknown tool: {c.tool!r}")
             ms = (time.perf_counter() - t0) * 1000.0
             actual = "block" if blocked else "allow"
             outcome = (
@@ -271,7 +285,7 @@ def write_outputs(data: dict) -> None:
 th,td{{padding:10px 12px;border-bottom:1px solid #334155;text-align:left}}th{{background:#0b1120;font-size:12px;text-transform:uppercase;color:#94a3b8}}
 .note{{background:#1e293b;border-left:4px solid #f59e0b;padding:10px 14px;color:#fde68a;margin-top:16px}}</style></head>
 <body><main><h1>mcp-redteam-bench v1.0.0</h1>
-<p>120-case deterministic adversarial suite across <code>skill-audit-guard v{data['versions']['skill_audit_guard']}</code>, <code>mcp-runtime-guard v{data['versions']['mcp_runtime_guard']}</code>, and <code>agent-audit-kit v{data['versions']['agent_audit_kit']}</code>.</p>
+<p>120-case deterministic adversarial suite across <code>skill-audit-guard v{html.escape(str(data['versions']['skill_audit_guard']), quote=True)}</code>, <code>mcp-runtime-guard v{html.escape(str(data['versions']['mcp_runtime_guard']), quote=True)}</code>, and <code>agent-audit-kit v{html.escape(str(data['versions']['agent_audit_kit']), quote=True)}</code>.</p>
 <div class="kpis">
 <div class="kpi"><small>Cases</small><strong>{data['total_cases']}</strong></div>
 <div class="kpi"><small>F1 Score</small><strong>{ov['f1']:.3f}</strong></div>
