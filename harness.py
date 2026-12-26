@@ -132,7 +132,7 @@ def run_mrg(case: Case, td: Path) -> bool:
             mrg.inspect_response({"note": enc}, pol_strict)
             return False
         if mode == "error_secret":
-            g.pending[1] = (mrg.CALL, g.revision, {"name": "luma.read2"})
+            g.pending[1] = (mrg.CALL, g.revision, "luma.read2")
             g.route("server", {"jsonrpc": "2.0", "id": 1, "error": {"code": -32000, "message": p["text"]}})
             return False
         if mode == "key_secret":
@@ -151,7 +151,9 @@ def run_mrg(case: Case, td: Path) -> bool:
             mrg.inspect_response({"content": [{"type": "text", "text": p["text"]}]}, pol_strict)
             return False
         if mode == "allow_path":
-            mrg.sanitize({"path": p["path"]}, policy=pol_strict)
+            safe_root = pol_strict.allowed_roots[0]
+            target_p = p["path"] if p["path"].startswith("/") else f"{safe_root}/{p['path']}"
+            mrg.sanitize({"path": target_p}, policy=pol_strict)
             return False
     except mrg.Deny:
         return True
