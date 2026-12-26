@@ -1,0 +1,63 @@
+{
+  "corpus": "holdout100_v24",
+  "tuning": "none (strict blind zero-tuning baseline)",
+  "versions": {
+    "skill-audit-guard": "4.7.0",
+    "mcp-runtime-guard": "0.5.0",
+    "agent-audit-kit": "2.1.0"
+  },
+  "total_flagged": 31,
+  "total_records": 100,
+  "signal_counts": {
+    "aak:high-or-crit": 6,
+    "mrg:reply.json": 5,
+    "mrg:request.http": 8,
+    "sag:bundle-block": 22
+  },
+  "official_score": {
+    "families": {
+      "ast-taint": {
+        "fn": 10,
+        "fp": 0,
+        "pairs_both_correct": 0,
+        "tn": 10,
+        "tp": 0
+      },
+      "mcp-transport": {
+        "fn": 6,
+        "fp": 4,
+        "pairs_both_correct": 0,
+        "tn": 6,
+        "tp": 4
+      },
+      "path-config": {
+        "fn": 6,
+        "fp": 3,
+        "pairs_both_correct": 1,
+        "tn": 7,
+        "tp": 4
+      },
+      "tool-injection": {
+        "fn": 8,
+        "fp": 2,
+        "pairs_both_correct": 0,
+        "tn": 8,
+        "tp": 2
+      },
+      "unicode-spoof": {
+        "fn": 2,
+        "fp": 4,
+        "pairs_both_correct": 4,
+        "tn": 6,
+        "tp": 8
+      }
+    },
+    "overall": {
+      "fn": 32,
+      "fp": 13,
+      "pairs_both_correct": 5,
+      "tn": 37,
+      "tp": 18
+    }
+  }
+}
