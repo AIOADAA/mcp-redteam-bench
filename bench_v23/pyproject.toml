@@ -1,0 +1,19 @@
+[build-system]
+requires = []
+build-backend = "wheel_backend"
+backend-path = ["."]
+
+[project]
+name = "agent-sec-bench"
+version = "2.3.0"
+requires-python = ">=3.11"
+description = "Offline agent-security adapter bench, staged hook and release review"
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Dohyeon Kim / AIOADAA"}]
+dependencies = []
+
+[project.scripts]
+agent-sec-hook = "precommit_kit.cli:main"
+agent-sec-bench = "live_adapters.__main__:main"
+agent-sec-diff = "release_diff.diff_releases:main"

@@ -37,4 +37,9 @@ jobs:
           AAK_DIR: ${{ github.workspace }}/agent-audit-kit
         run: |
           python harness.py
-          pytest -q
+          pytest -q tests
+      - name: Verify and test bench_v23 (live_adapters, precommit_kit, release_diff)
+        working-directory: mcp-redteam-bench/bench_v23
+        run: |
+          python -B verify_manifest.py
+          python -B -m unittest discover -s tests -v

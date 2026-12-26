@@ -1,0 +1,35 @@
+{
+  "tool": "synthetic-example",
+  "version": "example-1",
+  "corpus_sha256": "7184febc7c752ddb41517a79207033c7efaa99a828c99423fac9e282bed8234c",
+  "units": [
+    {
+      "id": "review-one",
+      "input_sha256": "1898f633fed31ec624693ca8980d12219fc70fe627debe881920e9025e931d54",
+      "blocked": false,
+      "rules": []
+    },
+    {
+      "id": "review-two",
+      "input_sha256": "b3d82ab069ac52df4dd4e15d32c4ecaaa0b879e70b05f96ed811b4fcf20098c7",
+      "blocked": true,
+      "rules": [
+        "R-3"
+      ]
+    },
+    {
+      "id": "review-three",
+      "input_sha256": "13d84c4ffa799d2242ec7afa5859f418e0b5c77687b71706c3f3d4589d6e96ae",
+      "blocked": true,
+      "rules": [
+        "R-1"
+      ]
+    },
+    {
+      "id": "review-four",
+      "input_sha256": "e4e5dc0f3791d4ecb1588fa36ec0d6bdc8ba46ba6e747884394ddabe46494ab5",
+      "blocked": false,
+      "rules": []
+    }
+  ]
+}
