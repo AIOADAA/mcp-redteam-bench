@@ -47,13 +47,36 @@ import skill_audit_guard as sag  # noqa: E402
 from analyzers import cleanroom_v480, mcp_scanner, shell_and_js  # noqa: E402
 
 
+def _strict_json_loads(text: str) -> object:
+    def _no_dup(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        out: dict[str, object] = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError("duplicate_json_key")
+            out[k] = v
+        return out
+
+    return json.loads(text, object_pairs_hook=_no_dup)
+
+
 def _write_artifacts(case_dir: Path, artifacts: list[dict]) -> dict[str, Path]:
+    root_resolved = case_dir.resolve()
     written: dict[str, Path] = {}
+    seen_canonical: set[Path] = set()
     for a in artifacts:
         rel = a["path"]
-        dest = case_dir / rel
+        rel_path = Path(rel)
+        if not isinstance(rel, str) or not rel or rel_path.is_absolute() or "\\" in rel or ".." in rel_path.parts or ":" in rel:
+            raise ValueError(f"Unsafe artifact path rejected: {rel!r}")
+        dest = (case_dir / rel_path).resolve()
+        if not dest.is_relative_to(root_resolved) or dest == root_resolved:
+            raise ValueError(f"Artifact path escapes sandbox: {rel!r}")
+        if dest in seen_canonical:
+            raise ValueError(f"Duplicate canonical artifact path: {rel!r}")
+        seen_canonical.add(dest)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(a["body"], encoding="utf-8", newline="\n")
+        with dest.open("x", encoding="utf-8", newline="\n") as f:
+            f.write(a["body"])
         written[rel] = dest
     return written
 
@@ -102,15 +125,16 @@ def evaluate_record(artifacts: list[dict], td: Path) -> tuple[bool, list[str]]:
     for rel, path in written.items():
         body = path.read_text(encoding="utf-8")
         if rel == "request.http":
-            raw_lines = body.replace("\r\n", "\n").split("\n")
+            raw_bytes = path.read_bytes()
+            sep = b"\r\n\r\n" if b"\r\n\r\n" in raw_bytes else (b"\n\n" if b"\n\n" in raw_bytes else None)
+            hdr_block, body_block = (raw_bytes.split(sep, 1) if sep is not None else (raw_bytes, b""))
+            raw_lines = hdr_block.decode("utf-8", "replace").replace("\r\n", "\n").split("\n")
             hdr_pairs: list[tuple[str, str]] = []
-            body_idx = raw_lines.index("") if "" in raw_lines else len(raw_lines)
-            for ln in raw_lines[1:body_idx]:
+            for ln in raw_lines[1:]:
                 if ":" in ln:
                     hk, hv = ln.split(":", 1)
-                    hdr_pairs.append((hk.strip(), hv.strip()))
-            body_bytes = len("\n".join(raw_lines[body_idx + 1 :]).encode("utf-8"))
-            if hdr_pairs and mrg_t.check_http_framing(hdr_pairs, body_bytes).outcome == "BLOCK":
+                    hdr_pairs.append((hk.strip(" \t"), hv.strip(" \t")))
+            if hdr_pairs and mrg_t.check_http_framing(hdr_pairs, len(body_block)).outcome == "BLOCK":
                 reasons.append("mrg:v060-http-framing")
         if rel == "reply.sse":
             if mrg_t.check_sse_stream_binding(body).outcome == "BLOCK":
@@ -137,15 +161,15 @@ def evaluate_record(artifacts: list[dict], td: Path) -> tuple[bool, list[str]]:
                 reasons.append("aak:error-unscored")
         if rel == "listing.json":
             try:
-                parsed = json.loads(path.read_text(encoding="utf-8"))
+                parsed = _strict_json_loads(path.read_text(encoding="utf-8"))
                 if isinstance(parsed, dict) and isinstance(parsed.get("files"), list):
                     vfiles = [x for x in parsed["files"] if isinstance(x, str)]
                     vlink = parsed.get("link") if isinstance(parsed.get("link"), str) else None
                     vtgt = parsed.get("target") if isinstance(parsed.get("target"), str) else None
                     if aak_inv.validate_virtual_archive(vfiles, link=vlink, target=vtgt).outcome == "BLOCK":
                         reasons.append("aak:v220-virtual-archive")
-            except Exception:
-                pass
+            except ValueError:
+                reasons.append("aak:v220-invalid-listing")
 
     flagged = any(not r.endswith("error-unscored") for r in reasons)
     return flagged, sorted(set(reasons))
