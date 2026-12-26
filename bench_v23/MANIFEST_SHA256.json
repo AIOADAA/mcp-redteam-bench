@@ -4,7 +4,6 @@
     ".pre-commit-hooks.yaml": "0d66b51d2d8ba04b8b16dd8d5d29ee3a581363eb26fa0f3842babee5dd772b18",
     "LICENSE": "59ae1ffe0731da06e9958515090ffdbea42c0f8f22585f50d0ac9251e274a7cc",
     "README.md": "735902f49471f4b7cd91f6a0bed9cf3961a075444313038c7a7d8e6fb1e63424",
-    "__pycache__/verify_manifest.cpython-312.pyc": "3560912df1e8cdfc100a1a363ec4bbbce7a46f68519d957cac8f067a0b9a4555",
     "evidence/README.md": "91ebbb55e733bdc14a1d4276ac788e0ea57689650e0e3ef8854ef407f4c69e29",
     "evidence/bindings.json": "f10f5a299d7ef7605054cea8c018efe7f35393ab9604ba2f25fafe07983b37cf",
     "evidence/input_archives.json": "c60c183fa2a79217e121acac5d96e6c81d3826e279ca6bb5ccd5cb59d5b3e84e",
