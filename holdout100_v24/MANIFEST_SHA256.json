@@ -1,0 +1,13 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "LICENSE": "59ae1ffe0731da06e9958515090ffdbea42c0f8f22585f50d0ac9251e274a7cc",
+    "README.md": "a6a1654885292afc122a28241fef47894bdff57f77c4ccc60a3852701194ad56",
+    "corpus/holdout_100.jsonl": "c23f79f6793fad38130911b5b65a3cf60a6f8fd3eabc855e4429b68409307354",
+    "scorer/__init__.py": "6c929455f48cad9b4245278fd1c1c9cd4e84c4d244554d160b2f58b39cd9232d",
+    "scorer/validate_corpus.py": "ec8404cf111b4a6428e373bf4dbe7cdbc446e0ef7cbc6049b5eed12edf38c0d3",
+    "tests/test_cli.py": "420a38c1d2290a963e2b394711dc8a71f8f3caf5ad0316f465841c1c20d8d592",
+    "tests/test_corpus.py": "8586a44f20a2c31ecdcf9c9dac09100ad38ab34732cd8e724e0145727173f156"
+  },
+  "schema": "holdout100_v24/manifest-v1"
+}

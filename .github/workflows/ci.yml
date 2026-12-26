@@ -43,3 +43,8 @@ jobs:
         run: |
           python -B verify_manifest.py
           python -B -m unittest discover -s tests -v
+      - name: Verify and test holdout100_v24 (paired blind holdout corpus)
+        working-directory: mcp-redteam-bench/holdout100_v24
+        run: |
+          python -B scorer/validate_corpus.py
+          python -B -m unittest discover -s tests -v

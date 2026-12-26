@@ -162,10 +162,13 @@ class Case:
 
 
 def parse_cases(data: bytes) -> tuple[Case, ...]:
+    import io
     if len(data) > MAX_TOTAL:
         raise ValueError("oversize corpus")
     cases = {}
-    for line in data.split(b"\n"):
+    for line_no, line in enumerate(io.BytesIO(data), 1):
+        if line_no > MAX_CASES * 4:
+            raise ValueError("too many lines")
         if not line.strip():
             continue
         row = strict_json(line)

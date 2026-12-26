@@ -22,7 +22,11 @@ def main():
     from live_adapters.core import Artifact, Decision, TOOLS, canonical, check_tree, strict_json
 
     sys.addaudithook(_offline)
-    request = strict_json(sys.stdin.buffer.read())
+    max_req = 64 * 1024 * 1024
+    raw_req = sys.stdin.buffer.read(max_req + 1)
+    if len(raw_req) > max_req:
+        raise ValueError("worker request exceeds size limit")
+    request = strict_json(raw_req)
     tool = request["tool"]
     if tool not in TOOLS:
         raise ValueError("unknown binding")

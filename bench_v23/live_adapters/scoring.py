@@ -109,6 +109,8 @@ def compare(left: Run, right: Run) -> dict:
 def synthetic(name: str, cases: tuple[Case, ...],
               predict: Callable[[tuple[Artifact, ...]], bool]) -> Run:
     """Explicitly synthetic callable API. The function never receives labels."""
+    if type(cases) is not tuple or not 1 <= len(cases) <= MAX_CASES:
+        raise ValueError("invalid cases")
     rows = []
     for case in cases:
         try:

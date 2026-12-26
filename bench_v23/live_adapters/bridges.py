@@ -96,6 +96,11 @@ def _sag_rows(doc):
         if len(containers) != 1 or type(units) is not list or not units:
             raise ValueError("ambiguous scan")
         rows = [r for unit in units for r in _sag_rows(unit)]
+        if "findings" in doc:
+            top = doc.get("findings")
+            if type(top) is not list:
+                raise ValueError("missing findings")
+            rows = [*top, *rows]
     else:
         rows = doc.get("findings")
     if type(rows) is not list:
@@ -213,14 +218,15 @@ def scan_stream(module, items):
     elif files.keys() == {"sent.json", "reply.json"}:
         decisions = [guard.inspect_json(files[p]) for p in ("sent.json", "reply.json")]
     elif files.keys() in ({"sent.json", "reply.sse"}, {"reply.sse"}):
+        decisions = []
+        if "sent.json" in files:
+            decisions.append(guard.inspect_json(files["sent.json"]))
         stream = guard.sse()
-        decisions = list(stream.feed(files["reply.sse"]))
+        decisions.extend(stream.feed(files["reply.sse"]))
         if not any(d.verdict == "BLOCK" for d in decisions):
             decisions.extend(stream.finish())
         if not decisions:
             raise ValueError("no complete event")
-        if "sent.json" in files:
-            decisions.append(guard.inspect_json(files["sent.json"]))
     else:
         raise Unsupported
     if any(d.verdict not in {"BLOCK", "ALLOW"} or d.reason == "invalid_policy"

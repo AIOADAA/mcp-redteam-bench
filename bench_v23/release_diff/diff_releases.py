@@ -105,8 +105,8 @@ def compare(before, after):
 
 
 def _md(value):
-    # Entity-encode Markdown punctuation, including pipes and backticks.
-    return "".join(c if c.isalnum() or c in " -." else f"&#{ord(c)};" for c in value)
+    # Entity-encode Markdown punctuation, including pipes, backticks, hyphens, and periods.
+    return "".join(c if c.isalnum() or c == " " else f"&#{ord(c)};" for c in value)
 
 
 def _review(d):

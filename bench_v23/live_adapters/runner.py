@@ -56,6 +56,7 @@ def run_live(tool, cases, *, root=None, timeout=60):
 
 
 def benchmark(runs, corpus_sha256):
+    runs = tuple(runs)
     out = {"schema": "adapter-bench/v2.3", "corpus_sha256": corpus_sha256}
     for origin in ("live", "component", "synthetic", "external"):
         group = [r for r in runs if r.origin == origin]
