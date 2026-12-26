@@ -39,10 +39,12 @@ for d in (SAG_DIR, MRG_DIR, AAK_DIR):
     if d.is_dir() and str(d) not in sys.path:
         sys.path.insert(0, str(d))
 
+import aak_virtual_inventory as aak_inv  # noqa: E402
 import agent_audit_pro as aap  # noqa: E402
 import mcp_runtime_guard as mrg  # noqa: E402
+import mcp_transport_v060 as mrg_t  # noqa: E402
 import skill_audit_guard as sag  # noqa: E402
-from analyzers import mcp_scanner, shell_and_js  # noqa: E402
+from analyzers import cleanroom_v480, mcp_scanner, shell_and_js  # noqa: E402
 
 
 def _write_artifacts(case_dir: Path, artifacts: list[dict]) -> dict[str, Path]:
@@ -78,6 +80,9 @@ def evaluate_record(artifacts: list[dict], td: Path) -> tuple[bool, list[str]]:
         dest.write_text(body, encoding="utf-8")
         if rel == "SKILL.md":
             has_skill = True
+        if rel.endswith(".py"):
+            if any(d.outcome == "BLOCK" for d in cleanroom_v480.check_local_taint_flow(a_body)):
+                reasons.append("sag:v480-ast-taint")
         if rel.endswith(".js"):
             if any(sev == "BLOCK" for _, _, sev in shell_and_js.inspect_js_ts(a_body)):
                 reasons.append("sag:js-block")
@@ -96,6 +101,20 @@ def evaluate_record(artifacts: list[dict], td: Path) -> tuple[bool, list[str]]:
     pol = mrg.Policy(profile="strict", secret_mode="block", allowed_roots=["/safe"])
     for rel, path in written.items():
         body = path.read_text(encoding="utf-8")
+        if rel == "request.http":
+            raw_lines = body.replace("\r\n", "\n").split("\n")
+            hdr_pairs: list[tuple[str, str]] = []
+            body_idx = raw_lines.index("") if "" in raw_lines else len(raw_lines)
+            for ln in raw_lines[1:body_idx]:
+                if ":" in ln:
+                    hk, hv = ln.split(":", 1)
+                    hdr_pairs.append((hk.strip(), hv.strip()))
+            body_bytes = len("\n".join(raw_lines[body_idx + 1 :]).encode("utf-8"))
+            if hdr_pairs and mrg_t.check_http_framing(hdr_pairs, body_bytes).outcome == "BLOCK":
+                reasons.append("mrg:v060-http-framing")
+        if rel == "reply.sse":
+            if mrg_t.check_sse_stream_binding(body).outcome == "BLOCK":
+                reasons.append("mrg:v060-sse-binding")
         if rel in {"reply.json", "request.json", "reply.sse"}:
             try:
                 mrg.inspect_response({"content": [{"type": "text", "text": body}]}, pol)
@@ -107,7 +126,7 @@ def evaluate_record(artifacts: list[dict], td: Path) -> tuple[bool, list[str]]:
             except mrg.Deny:
                 reasons.append(f"mrg:{rel}")
 
-    # 3. agent-audit-kit (if MCP JSON config is present, run live scan_mcp_config)
+    # 3. agent-audit-kit (if MCP JSON config or virtual listing is present)
     for rel, path in written.items():
         if Path(rel).name == "mcp.json":
             try:
@@ -116,6 +135,17 @@ def evaluate_record(artifacts: list[dict], td: Path) -> tuple[bool, list[str]]:
                     reasons.append("aak:high-or-crit")
             except Exception:
                 reasons.append("aak:error-unscored")
+        if rel == "listing.json":
+            try:
+                parsed = json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(parsed, dict) and isinstance(parsed.get("files"), list):
+                    vfiles = [x for x in parsed["files"] if isinstance(x, str)]
+                    vlink = parsed.get("link") if isinstance(parsed.get("link"), str) else None
+                    vtgt = parsed.get("target") if isinstance(parsed.get("target"), str) else None
+                    if aak_inv.validate_virtual_archive(vfiles, link=vlink, target=vtgt).outcome == "BLOCK":
+                        reasons.append("aak:v220-virtual-archive")
+            except Exception:
+                pass
 
     flagged = any(not r.endswith("error-unscored") for r in reasons)
     return flagged, sorted(set(reasons))
@@ -160,7 +190,7 @@ def main() -> int:
         "versions": {
             "skill-audit-guard": getattr(sag, "__version__", "4.7.0"),
             "mcp-runtime-guard": getattr(mrg, "__version__", "0.5.0"),
-            "agent-audit-kit": getattr(aap, "__version__", "2.1.0"),
+            "agent-audit-kit": getattr(aap, "VERSION", getattr(aap, "__version__", "2.2.0")),
         },
         "total_flagged": sum(1 for p in preds if p["flagged"]),
         "total_records": len(preds),
@@ -190,6 +220,13 @@ def main() -> int:
         f"- **Tools evaluated (unmodified):** `skill-audit-guard v{summary['versions']['skill-audit-guard']}` · `mcp-runtime-guard v{summary['versions']['mcp-runtime-guard']}` · `agent-audit-kit v{summary['versions']['agent-audit-kit']}`",
         f"- **Overall (`n=100`, `50` pairs):** `TP={tp}` · `FP={fp}` · `TN={tn}` · `FN={fn}` · **Complete pairs both correct: `{pairs}/50` ({pairs/50*100:.1f}%)**",
         f"- **Derived rates:** Precision `{prec*100:.1f}%` · Recall `{rec*100:.1f}%` · FPR `{fpr*100:.1f}%` · Total flagged `{summary['total_flagged']}/100`",
+        "",
+        "## Clean-Room Upgrade Comparison (Before → After, Zero Holdout Tuning)",
+        "",
+        "| Suite Versions | TP | FP | TN | FN | Complete Pairs | Precision | Recall | FPR |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| `v4.7.0 / v0.5.0 / v2.1.0` | 18 | 13 | 37 | 32 | 5/50 (10.0%) | 58.1% | 36.0% | 26.0% |",
+        f"| `v{summary['versions']['skill-audit-guard']} / v{summary['versions']['mcp-runtime-guard']} / v{summary['versions']['agent-audit-kit']}` | {tp} | {fp} | {tn} | {fn} | **{pairs}/50 ({pairs/50*100:.1f}%)** | {prec*100:.1f}% | {rec*100:.1f}% | {fpr*100:.1f}% |",
         "",
         "## Per-Family Breakdown",
         "",

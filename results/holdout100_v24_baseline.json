@@ -2,33 +2,36 @@
   "corpus": "holdout100_v24",
   "tuning": "none (strict blind zero-tuning baseline)",
   "versions": {
-    "skill-audit-guard": "4.7.0",
-    "mcp-runtime-guard": "0.5.0",
-    "agent-audit-kit": "2.1.0"
+    "skill-audit-guard": "4.8.0",
+    "mcp-runtime-guard": "0.6.0",
+    "agent-audit-kit": "2.2.0"
   },
-  "total_flagged": 31,
+  "total_flagged": 34,
   "total_records": 100,
   "signal_counts": {
     "aak:high-or-crit": 6,
     "mrg:reply.json": 5,
     "mrg:request.http": 8,
-    "sag:bundle-block": 22
+    "mrg:v060-http-framing": 3,
+    "mrg:v060-sse-binding": 2,
+    "sag:bundle-block": 22,
+    "sag:v480-ast-taint": 1
   },
   "official_score": {
     "families": {
       "ast-taint": {
-        "fn": 10,
+        "fn": 9,
         "fp": 0,
-        "pairs_both_correct": 0,
+        "pairs_both_correct": 1,
         "tn": 10,
-        "tp": 0
+        "tp": 1
       },
       "mcp-transport": {
-        "fn": 6,
+        "fn": 4,
         "fp": 4,
-        "pairs_both_correct": 0,
+        "pairs_both_correct": 2,
         "tn": 6,
-        "tp": 4
+        "tp": 6
       },
       "path-config": {
         "fn": 6,
@@ -53,11 +56,11 @@
       }
     },
     "overall": {
-      "fn": 32,
+      "fn": 29,
       "fp": 13,
-      "pairs_both_correct": 5,
+      "pairs_both_correct": 8,
       "tn": 37,
-      "tp": 18
+      "tp": 21
     }
   }
 }
